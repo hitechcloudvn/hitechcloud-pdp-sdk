@@ -9,7 +9,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <RootNamespace>HiTechCloud.Pdp</RootNamespace>
     <PackageId>HiTechCloud.Pdp</PackageId>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <Authors>HiTechCloud</Authors>
     <Company>HiTechCloud</Company>
     <Description>Official .NET SDK for HiTechCloud PDP Suite — Consent API</Description>

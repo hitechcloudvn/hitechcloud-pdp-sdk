@@ -6,7 +6,7 @@
 
   <groupId>vn.hitechcloud</groupId>
   <artifactId>hitechcloud-pdp</artifactId>
-  <version>0.2.0</version>
+  <version>0.2.1</version>
   <packaging>jar</packaging>
 
   <name>HiTechCloud PDP Suite — Consent API Java SDK</name>
