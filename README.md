@@ -7,7 +7,7 @@
 
 Website cookie/data-processing consent banner with tamper-evident receipts. PDP Suite is a software tool, not legal advice; your company remains the data controller.
 
-Official SDKs for **HiTechCloud PDP Suite — Consent API** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 3 endpoints in 1 groups, all generated from one manifest so every language behaves the same.
+Official SDKs for **HiTechCloud PDP Suite — Consent API** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 3 endpoints in 1 groups, all generated from one manifest so every language behaves the same.
 
 | | |
 |---|---|
@@ -29,18 +29,21 @@ Every option can also be passed to the client constructor. Requests time out aft
 
 ## Install
 
-Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-pdp-sdk/releases); PHP packages are on Packagist and Rust crates on crates.io; publishing to npm, PyPI, Maven Central, NuGet and RubyGems is prepared and switches on once those registry tokens are configured.
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-pdp-sdk/releases); PHP packages are on Packagist, Rust crates on crates.io, Kotlin artifacts on GitHub Packages, and the Swift package is used straight from the git tag; publishing to npm, PyPI, Maven Central, NuGet, RubyGems and pub.dev is prepared and switches on once those registry accounts are configured.
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-pdp-sdk/releases/download/v0.1.0/hitechcloud-pdp-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-pdp @ git+https://github.com/hitechcloudvn/hitechcloud-pdp-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-pdp-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-pdp-sdk/releases/download/v0.2.0/hitechcloud-pdp-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-pdp @ git+https://github.com/hitechcloudvn/hitechcloud-pdp-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-pdp-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/pdp-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/pdp-sdk)) |
-| Java 17+ | download `hitechcloud-pdp-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-pdp:0.1.0` once published) |
-| C# / .NET 8 | download `HiTechCloud.Pdp.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.Pdp` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-pdp", git: "https://github.com/hitechcloudvn/hitechcloud-pdp-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-pdp-0.2.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-pdp:0.2.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.Pdp.0.2.0.nupkg` from the release (`dotnet add package HiTechCloud.Pdp` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-pdp", git: "https://github.com/hitechcloudvn/hitechcloud-pdp-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-pdp` ([crates.io](https://crates.io/crates/hitechcloud-pdp)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-pdp-kotlin:0.2.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-pdp-sdk.git", from: "0.2.0")`, product `HiTechCloudPdp` |
+| Dart 3.3+ / Flutter | `hitechcloud_pdp: {git: {url: https://github.com/hitechcloudvn/hitechcloud-pdp-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_pdp` once on pub.dev) |
 
 ## Quick start
 
@@ -66,7 +69,25 @@ client = Pdp()  # reads HITECHCLOUD_PDP_* from the environment
 client, err := pdp.NewClient(pdp.Options{}) // reads HITECHCLOUD_PDP_*
 ```
 
-Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+**Kotlin**
+
+```kotlin
+val client = Pdp() // reads HITECHCLOUD_PDP_*
+```
+
+**Swift**
+
+```swift
+let client = try Pdp() // reads HITECHCLOUD_PDP_*
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Pdp(); // reads HITECHCLOUD_PDP_*
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
 ## Endpoints
 

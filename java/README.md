@@ -1,6 +1,6 @@
 # HiTechCloud PDP Suite — Consent API — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-pdp:0.1.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-pdp:0.2.0` (Java 17+).
 
 ```java
 PdpClient client = ClientOptions.builder()
