@@ -1,0 +1,103 @@
+{
+  "key": "pdp",
+  "title": "HiTechCloud PDP Suite — Consent API",
+  "summary_en": "Website cookie/data-processing consent banner with tamper-evident receipts. PDP Suite is a software tool, not legal advice; your company remains the data controller.",
+  "summary_vi": "Banner đồng ý cookie/xử lý dữ liệu cho website kèm biên nhận có bằng chứng toàn vẹn. PDP Suite là công cụ phần mềm, không phải tư vấn pháp lý; doanh nghiệp vẫn là bên kiểm soát dữ liệu.",
+  "products": [],
+  "portal": "https://pdp.hitechcloud.vn",
+  "docs": null,
+  "base_url": "https://pdp-consent.hitechcloud.vn/v1",
+  "env_prefix": "HITECHCLOUD_PDP",
+  "auth": {
+    "type": "none",
+    "key_hint": "pk_… public site key in the URL path (not a secret)"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\":\"<code>\"}  (site_not_found 404, origin_not_allowed 403, bad_action/bad_version/field_required/field_too_long 400, too_large 413, rate_limited/monthly_quota_reached 429)",
+  "endpoints": [
+    {
+      "id": "getBannerScript",
+      "group": "consent",
+      "method": "GET",
+      "path": "/banner.js",
+      "summary_en": "Embeddable consent banner script (<script src=\".../v1/banner.js\" data-site=\"pk_…\" data-lang data-subject>).",
+      "summary_vi": "Mã nhúng banner đồng ý (<script src=\".../v1/banner.js\" data-site=\"pk_…\">).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "text",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "getSiteConfig",
+      "group": "consent",
+      "method": "GET",
+      "path": "/open/sites/{pk}/config",
+      "summary_en": "Current banner configuration of a site: version, policy_url, dsr_url, texts, purposes, theme, default_lang (CORS *, cached 60 s).",
+      "summary_vi": "Cấu hình banner hiện hành của site: version, policy_url, dsr_url, texts, purposes, theme, default_lang (CORS *, cache 60 s).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false
+    },
+    {
+      "id": "recordConsent",
+      "group": "consent",
+      "method": "POST",
+      "path": "/open/sites/{pk}/consents",
+      "summary_en": "Record a visitor's consent decision and get a receipt {receipt, proof, created_at, choices}. The request Origin must be one of the site's allowed origins (browser call).",
+      "summary_vi": "Ghi nhận quyết định đồng ý của khách truy cập, trả biên nhận {receipt, proof, created_at, choices}. Origin phải nằm trong danh sách origin của site (gọi từ trình duyệt).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "version",
+          "type": "integer",
+          "required": true,
+          "description": "Banner config version the visitor saw (1..current_version)"
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "required": true,
+          "description": "accept_all | reject_all | custom | withdraw"
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": "Stable visitor/user identifier (≤128 chars; stored only as a keyed hash)"
+        },
+        {
+          "name": "choices",
+          "type": "object",
+          "required": false,
+          "description": "{purpose_key: bool} for action=custom; required purposes are always true, unknown keys ignored"
+        },
+        {
+          "name": "lang",
+          "type": "string",
+          "required": false,
+          "description": "Language code (default vi, ≤5 chars)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "required_headers": [
+        "Origin"
+      ]
+    }
+  ],
+  "webhook": null,
+  "rate_limits_en": "Consent writes: 30/min per site+IP, body ≤8 KB; plan quota 100,000 consents/month (429 monthly_quota_reached). Nginx burst limit on /v1/open/.",
+  "rate_limits_vi": "Ghi đồng ý: 30 lượt/phút theo site+IP, thân ≤ 8 KB; gói 100.000 lượt/tháng (429 monthly_quota_reached). Nginx giới hạn burst trên /v1/open/.",
+  "sandbox": false,
+  "no_secret_key_api_vi": "PDP KHÔNG có API khoá bí mật cho khách: quản lý site, xem/xuất biên nhận, xử lý yêu cầu chủ thể dữ liệu (DSR), ROPA/DPA đều chỉ qua cổng pdp.hitechcloud.vn (phiên đăng nhập). Form DSR công khai cho chủ thể dữ liệu là trang /yeu-cau/<pk> của cổng, không phải API cho máy chủ khách."
+}
