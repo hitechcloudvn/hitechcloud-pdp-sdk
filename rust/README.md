@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud PDP Suite — Consent API. Async (Tokio + reqw
 
 ```toml
 [dependencies]
-hitechcloud-pdp = { git = "https://github.com/hitechcloudvn/hitechcloud-pdp-sdk" }
+hitechcloud-pdp = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
