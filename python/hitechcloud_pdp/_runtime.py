@@ -21,7 +21,7 @@ DEFAULT_BASE_URL = "https://pdp-consent.hitechcloud.vn/v1"
 ENV_URL = "HITECHCLOUD_PDP_URL"
 ENV_KEY = "HITECHCLOUD_PDP_KEY"
 ENV_SECRET = "HITECHCLOUD_PDP_SECRET"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 USER_AGENT = f"hitechcloud-pdp-python/{VERSION}"
 RETRYABLE_STATUS = frozenset({429, 502, 503, 504})
 

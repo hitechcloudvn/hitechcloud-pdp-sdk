@@ -1,5 +1,5 @@
 // Example: credentials come from HITECHCLOUD_PDP_KEY.
-// Run from your own project with the dependency vn.hitechcloud:hitechcloud-pdp-kotlin:0.2.0.
+// Run from your own project with the dependency vn.hitechcloud:hitechcloud-pdp-kotlin:0.2.1.
 package vn.hitechcloud.kotlin.pdp.examples
 
 import kotlinx.coroutines.runBlocking
