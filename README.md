@@ -103,7 +103,7 @@ Every option can also be passed to the client constructor. Requests time out aft
 
 | Group | Method | Path | Description |
 |---|---|---|---|
-| `consent` | GET | `/banner.js` | Embeddable consent banner script (<script src=".../v1/banner.js" data-site="pk_…" data-lang data-subject>). |
+| `consent` | GET | `/banner.js` | Embeddable consent banner script (`<script src=".../v1/banner.js" data-site="pk_…" data-lang data-subject>`). |
 | `consent` | GET | `/open/sites/{pk}/config` | Current banner configuration of a site: version, policy_url, dsr_url, texts, purposes, theme, default_lang (CORS *, cached 60 s). |
 | `consent` | POST | `/open/sites/{pk}/consents` | Record a visitor's consent decision and get a receipt {receipt, proof, created_at, choices}. The request Origin must be one of the site's allowed origins (browser call). |
 

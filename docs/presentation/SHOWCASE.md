@@ -14,7 +14,6 @@ Download: [PowerPoint](hitechcloud-pdp-sdk-en.pptx) · [PDF](hitechcloud-pdp-sdk
 | --- | --- |
 | The banner stores the choice in a cookie only | The choice is recorded with an integrity receipt |
 | Purposes are written into the page by hand | The site configuration comes from the portal |
-| Request code is copied from a wiki page and slowly diverges | A tested client per language, all generated from the same manifest |
 | A 429 answer stops the whole script | The client waits for Retry-After and tries again, up to 3 times |
 
 ## Three public calls

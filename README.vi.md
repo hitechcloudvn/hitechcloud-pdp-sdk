@@ -103,7 +103,7 @@ Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu c
 
 | Nhóm | Phương thức | Đường dẫn | Mô tả |
 |---|---|---|---|
-| `consent` | GET | `/banner.js` | Mã nhúng banner đồng ý (<script src=".../v1/banner.js" data-site="pk_…">). |
+| `consent` | GET | `/banner.js` | Mã nhúng banner đồng ý (`<script src=".../v1/banner.js" data-site="pk_…">`). |
 | `consent` | GET | `/open/sites/{pk}/config` | Cấu hình banner hiện hành của site: version, policy_url, dsr_url, texts, purposes, theme, default_lang (CORS *, cache 60 s). |
 | `consent` | POST | `/open/sites/{pk}/consents` | Ghi nhận quyết định đồng ý của khách truy cập, trả biên nhận {receipt, proof, created_at, choices}. Origin phải nằm trong danh sách origin của site (gọi từ trình duyệt). |
 

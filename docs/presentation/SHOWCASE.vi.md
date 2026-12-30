@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-pdp-sdk-vi.pptx) · [PDF](hitechcloud-pdp-s
 | --- | --- |
 | Banner chỉ lưu lựa chọn vào cookie | Lựa chọn được ghi lại kèm biên nhận toàn vẹn |
 | Mục đích xử lý viết cứng trong trang | Cấu hình website lấy từ cổng quản lý |
-| Đoạn mã gọi API chép từ wiki rồi mỗi nơi sửa một kiểu | Mỗi ngôn ngữ có client kèm kiểm thử, sinh từ cùng một manifest |
 | Gặp mã 429 là cả script dừng | Client chờ theo Retry-After rồi thử lại, tối đa 3 lần |
 
 ## Ba lời gọi công khai
