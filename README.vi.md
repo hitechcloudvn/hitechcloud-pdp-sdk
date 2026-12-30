@@ -1,29 +1,31 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="SDK HiTechCloud Consent API: Banner đồng ý cookie và biên nhận đồng ý cho website, gọi được từ 11 ngôn ngữ"></p>
 
-# SDK HiTechCloud PDP Suite — Consent API
+# SDK HiTechCloud Consent API
+
+[English](README.md) · **Tiếng Việt**
+
+Bộ thư viện gọi Consent API của HiTechCloud PDP Suite: phát script banner, trả cấu hình website và lưu từng lựa chọn kèm biên nhận chứng minh không bị sửa. Dành cho chủ website và agency. Bạn cần khoá website tạo trong cổng. Đây là phần mềm, không phải tư vấn pháp lý.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-pdp-sdk-vi.pptx), [PDF](docs/presentation/hitechcloud-pdp-sdk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Ba lời gọi công khai: Script banner; Cấu hình website; Ghi nhận đồng ý; Giao diện riêng; Cho cả máy chủ và di động; Không cần quản lý khoá"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Lấy cấu hình → Hiện mục đích → Ghi nhận → Giữ biên nhận"></p>
+
+## Thông tin nhanh
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-pdp-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-pdp-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Banner đồng ý cookie/xử lý dữ liệu cho website kèm biên nhận có bằng chứng toàn vẹn. PDP Suite là công cụ phần mềm, không phải tư vấn pháp lý; doanh nghiệp vẫn là bên kiểm soát dữ liệu.
-
-Bộ SDK chính thức cho **HiTechCloud PDP Suite — Consent API** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 3 endpoint trong 1 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
-
-| | |
-|---|---|
+| Mục | Giá trị |
+| --- | --- |
 | URL gốc của API | `https://pdp-consent.hitechcloud.vn/v1` |
 | Xác thực | Không cần (endpoint công khai) |
 | Cổng quản lý (tạo khoá, cấu hình) | <https://pdp.hitechcloud.vn> |
 | Tài liệu | <https://developers.hitechcloud.vn/sdk> |
 | Package Laravel | [hitechcloudvn/hitechcloud-pdp-laravel](https://github.com/hitechcloudvn/hitechcloud-pdp-laravel) |
-
-## Cấu hình
-
-| Biến môi trường | Ý nghĩa |
-|---|---|
-| `HITECHCLOUD_PDP_URL` | URL gốc (mặc định `https://pdp-consent.hitechcloud.vn/v1`) |
-
-Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
 
 ## Cài đặt
 
@@ -43,7 +45,59 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 | Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-pdp-sdk.git", from: "0.2.1")`, product `HiTechCloudPdp` |
 | Dart 3.3+ / Flutter | `hitechcloud_pdp: {git: {url: https://github.com/hitechcloudvn/hitechcloud-pdp-sdk.git, path: dart, ref: v0.2.1}}` (`dart pub add hitechcloud_pdp` khi đã lên pub.dev) |
 
-Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
+## Bắt đầu nhanh
+
+**TypeScript**
+
+```ts
+import { Pdp } from "hitechcloud-pdp";
+
+const client = new Pdp();
+```
+
+**Python**
+
+```python
+from hitechcloud_pdp import Pdp
+
+client = Pdp()  # đọc HITECHCLOUD_PDP_* từ biến môi trường
+```
+
+**Go**
+
+```go
+client, err := pdp.NewClient(pdp.Options{}) // đọc HITECHCLOUD_PDP_*
+```
+
+**Kotlin**
+
+```kotlin
+val client = Pdp() // đọc HITECHCLOUD_PDP_*
+```
+
+**Swift**
+
+```swift
+let client = try Pdp() // đọc HITECHCLOUD_PDP_*
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Pdp(); // đọc HITECHCLOUD_PDP_*
+```
+
+Mỗi thư mục ngôn ngữ ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) có README riêng, một ví dụ và bộ kiểm thử.
+
+## Cấu hình
+
+| Biến môi trường | Ý nghĩa |
+|---|---|
+| `HITECHCLOUD_PDP_URL` | URL gốc (mặc định `https://pdp-consent.hitechcloud.vn/v1`) |
+
+Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu cầu hết hạn sau 30 giây. SDK thử lại tối đa 3 lần: `429` với mọi phương thức, `502`/`503`/`504` hoặc lỗi mạng chỉ với yêu cầu idempotent (GET hoặc lời gọi được đánh dấu idempotent); tôn trọng `Retry-After`, nếu không có thì backoff mũ kèm jitter; nếu máy chủ yêu cầu chờ quá 30 giây thì trả lỗi ngay.
+
+> Không có khoá bí mật: khoá công khai (`pk_…`) xác định website. `POST /consents` chỉ được nhận khi header `Origin` khớp một origin đã khai báo của website (`403 origin_not_allowed`), nên lời gọi này dành cho trình duyệt. Máy chủ muốn ghi nhận đồng ý phải gửi header `Origin` khớp.
 
 ## Danh sách endpoint
 
@@ -57,11 +111,11 @@ Gọi các đường dẫn khác bằng phương thức `request` chung của cl
 
 ## Lỗi
 
-Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng.
+Lỗi HTTP được ném thành lỗi có kiểu, mang `status`, mã lỗi `code` trong thân phản hồi, `message`, `body` và header: xác thực (401), không đủ quyền (403), không tìm thấy (404), xung đột (409), dữ liệu không hợp lệ (400/422), vượt giới hạn (429, kèm `retryAfter`), lỗi máy chủ (5xx). Lỗi mạng và hết thời gian chờ là lỗi mạng. Dịch vụ trả lỗi ở dạng `{"error":"<code>"}  (site_not_found 404, origin_not_allowed 403, bad_action/bad_version/field_required/field_too_long 400, too_large 413, rate_limited/monthly_quota_reached 429)`.
 
 ## Giới hạn
 
-Ghi đồng ý: 30 lượt/phút theo site+IP, thân ≤ 8 KB; gói 100.000 lượt/tháng (429 monthly_quota_reached). Nginx giới hạn burst trên /v1/open/.
+Ghi đồng ý: 30 lượt mỗi phút theo website và IP, thân tối đa 8 KB. Hạn mức gói: 100.000 lượt mỗi tháng (`429 monthly_quota_reached`).
 
 ## Phát triển
 
@@ -74,3 +128,7 @@ SDK được sinh bởi `hitechcloud-sdk-generator` từ [`sdk-manifest.json`](s
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)

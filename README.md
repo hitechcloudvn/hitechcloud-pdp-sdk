@@ -1,31 +1,31 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Consent API SDK: Cookie consent banner and consent receipts for websites, callable from 11 languages"></p>
 
-# HiTechCloud PDP Suite — Consent API SDK
+# HiTechCloud Consent API SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for the Consent API of HiTechCloud PDP Suite. It serves the banner script, returns the site configuration and stores each choice with a receipt that proves it was not altered. For website owners and agencies. You need a site key from the portal. The product is software, not legal advice.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-pdp-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-pdp-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Three public calls: Banner script; Site configuration; Record consent; Own interface; Server and mobile languages; No API key to manage"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Load the config → Show purposes → Record → Keep the receipt"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-pdp-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-pdp-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Website cookie/data-processing consent banner with tamper-evident receipts. PDP Suite is a software tool, not legal advice; your company remains the data controller.
-
-Official SDKs for **HiTechCloud PDP Suite — Consent API** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 3 endpoints in 1 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://pdp-consent.hitechcloud.vn/v1` |
 | Authentication | None (public endpoints) |
 | Portal (keys, settings) | <https://pdp.hitechcloud.vn> |
 | Documentation | <https://developers.hitechcloud.vn/sdk> |
 | Laravel package | [hitechcloudvn/hitechcloud-pdp-laravel](https://github.com/hitechcloudvn/hitechcloud-pdp-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_PDP_URL` | Base URL (default `https://pdp-consent.hitechcloud.vn/v1`) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-> No secret key. The site public key (pk_…) identifies the site; POST /consents is accepted only when the Origin header exactly matches an allowed origin of the site (403 origin_not_allowed), so it is meant for browsers. Server-side SDK use is limited to reading config; recording consent from a server requires sending a matching Origin header.
 
 ## Install
 
@@ -52,7 +52,7 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 ```ts
 import { Pdp } from "hitechcloud-pdp";
 
-const client = new Pdp({  });
+const client = new Pdp();
 ```
 
 **Python**
@@ -89,6 +89,16 @@ final client = Pdp(); // reads HITECHCLOUD_PDP_*
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_PDP_URL` | Base URL (default `https://pdp-consent.hitechcloud.vn/v1`) |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> There is no secret key: the public site key (`pk_…`) identifies the site. `POST /consents` is accepted only when the `Origin` header matches an allowed origin of the site (`403 origin_not_allowed`), so it is meant for browsers. A server that records consent has to send a matching `Origin` header.
+
 ## Endpoints
 
 | Group | Method | Path | Description |
@@ -102,9 +112,10 @@ Call any other path with the generic `request` method of each client.
 ## Errors
 
 HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error":"<code>"}  (site_not_found 404, origin_not_allowed 403, bad_action/bad_version/field_required/field_too_long 400, too_large 413, rate_limited/monthly_quota_reached 429)`.
+
 ## Limits
 
-Consent writes: 30/min per site+IP, body ≤8 KB; plan quota 100,000 consents/month (429 monthly_quota_reached). Nginx burst limit on /v1/open/.
+Consent writes: 30 per minute for each site and IP, body up to 8 KB. Plan quota: 100,000 consents a month (`429 monthly_quota_reached`).
 
 ## Development
 
@@ -117,3 +128,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
